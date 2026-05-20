@@ -22,8 +22,4 @@ public class PessoaController {
     public PessoaModel criarPessoa(@RequestBody PessoaModel pessoaModel){
         return  pessoaService.criarPessoa(pessoaModel);
     }
-
-
-
-
 }

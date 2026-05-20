@@ -62,6 +62,8 @@ public class SecurityConfiguration {
                          * a rota de login sem autenticação.
                          */
                         .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/pessoas").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/pessoas").permitAll()
 
                         /*
                          * Permite cadastro de usuário sem login.
