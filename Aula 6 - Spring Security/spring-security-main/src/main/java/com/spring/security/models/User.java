@@ -22,6 +22,7 @@ public class User implements UserDetails {
    private Long id;
    private String login;
    private String password;
+   @Enumerated(EnumType.STRING)
    private UserRole role;
 
    public User(String login, String  password, UserRole role){
@@ -30,35 +31,18 @@ public class User implements UserDetails {
       this.role = role;
    }
 
+   //Esse método precisa estar aqui, devido a implementação do UserDetails
+   //Ele que vai definir as permissões de cada user com base no role
+   //OBS: preciso desse ROLE_ no começo pro .hasRole funcionar em SecurityConfiguration
    @Override
    public Collection<? extends GrantedAuthority> getAuthorities() {
       if(this.role == UserRole.ADMIN) return
-              List.of(new SimpleGrantedAuthority("ADMIN"), new SimpleGrantedAuthority("USER"));
-      else return  List.of(new SimpleGrantedAuthority("USER"));
+              List.of(new SimpleGrantedAuthority("ROLE_ADMIN"), new SimpleGrantedAuthority("ROLE_USER"));
+      else return  List.of(new SimpleGrantedAuthority("ROLE_USER"));
    }
 
    @Override
    public String getUsername() {
       return login;
-   }
-
-   @Override
-   public boolean isAccountNonExpired() {
-      return UserDetails.super.isAccountNonExpired();
-   }
-
-   @Override
-   public boolean isAccountNonLocked() {
-      return UserDetails.super.isAccountNonLocked();
-   }
-
-   @Override
-   public boolean isCredentialsNonExpired() {
-      return UserDetails.super.isCredentialsNonExpired();
-   }
-
-   @Override
-   public boolean isEnabled() {
-      return UserDetails.super.isEnabled();
    }
 }
