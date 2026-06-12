@@ -20,15 +20,9 @@ public class UserService  implements UserDetailsService {
      *
      * O Spring Security chama automaticamente esse método
      * durante o processo de autenticação.
-     *
-     * @param username -> login digitado pelo usuário
-     * @return UserDetails -> objeto contendo os dados do usuário
-     *         (login, senha e permissões)
-     * @throws UsernameNotFoundException -> exceção lançada
-     *         caso o usuário não seja encontrado
      */
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return  userRepository.findByLogin(username);
+        return userRepository.findByLogin(username);
     }
 }

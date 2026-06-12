@@ -56,6 +56,8 @@ public class SecurityConfiguration {
                  * Configuração das permissões das rotas.
                  */
 
+
+                //Isso está aqui para ativar autenticação BASIC, mas se tivesse JWT tiraríamos!
                 .httpBasic(httpBasic -> {})
 
 
