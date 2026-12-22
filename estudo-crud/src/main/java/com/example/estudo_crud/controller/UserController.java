@@ -8,7 +8,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/users")
@@ -31,8 +30,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> save(@RequestBody User user) {
-        User request = service.save(user);
+    public ResponseEntity<User> save(@RequestBody User user, @RequestParam Long departmentId) {
+        User request = service.save(user, departmentId);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(request);
     }

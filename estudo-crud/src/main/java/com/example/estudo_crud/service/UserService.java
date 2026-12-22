@@ -1,5 +1,6 @@
 package com.example.estudo_crud.service;
 
+import com.example.estudo_crud.model.Department;
 import com.example.estudo_crud.model.User;
 import com.example.estudo_crud.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,9 @@ public class UserService {
     @Autowired
     private UserRepository repository;
 
+    @Autowired
+    private DepartmentService departmentService;
+
     public List<User> listAll() {
         return repository.findAll();
     }
@@ -21,7 +25,12 @@ public class UserService {
         return repository.findById(id);
     }
 
-    public User save(User user) {
+    public User save(User user, Long departmentId) {
+        Department department = departmentService.listById(departmentId)
+                .orElseThrow(() -> new RuntimeException("Departamento não encontrado"));
+
+        user.setDepartment(department);
+
         return repository.save(user);
     }
 
