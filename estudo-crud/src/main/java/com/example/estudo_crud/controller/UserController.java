@@ -36,6 +36,13 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(request);
     }
 
+    @PostMapping("/newDepartment")
+    public ResponseEntity<User> saveWithNewDept(@RequestBody User user, @RequestParam String departmentName) {
+        User request = service.saveWithNewDept(user, departmentName);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(request);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<User> update(@RequestBody User user, @PathVariable Long id) {
         User request = service.update(user, id);

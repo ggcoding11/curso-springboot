@@ -18,8 +18,4 @@ public class Department {
     private Long id;
 
     private String name;
-
-    @OneToMany
-    @JoinColumn(name = "department_id")
-    private List<User> users;
 }
