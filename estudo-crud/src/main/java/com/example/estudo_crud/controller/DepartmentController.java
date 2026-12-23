@@ -32,8 +32,15 @@ public class DepartmentController {
     }
 
     @PostMapping
-    public ResponseEntity<Department> save(@RequestBody Department department) {
-        Department request = service.save(department);
+    public ResponseEntity<Department> save(@RequestBody Department department, @RequestParam Long userId) {
+        Department request = service.save(department, userId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(request);
+    }
+
+    @PostMapping("/newUser")
+    public ResponseEntity<Department> saveWithNewUser(@RequestBody Department department, @RequestParam String username) {
+        Department request = service.saveWithNewUser(department, username);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(request);
     }

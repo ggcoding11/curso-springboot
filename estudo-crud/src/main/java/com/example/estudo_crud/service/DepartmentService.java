@@ -4,6 +4,7 @@ import com.example.estudo_crud.model.Department;
 import com.example.estudo_crud.model.User;
 import com.example.estudo_crud.repository.DepartmentRepository;
 import com.example.estudo_crud.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,28 +14,55 @@ import java.util.Optional;
 @Service
 public class DepartmentService {
     @Autowired
-    private DepartmentRepository repository;
+    private DepartmentRepository departmentRepository;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private UserRepository userRepository;
 
     public List<Department> listAll() {
-        return repository.findAll();
+        return departmentRepository.findAll();
     }
 
     public Optional<Department> listById(Long id) {
-        return repository.findById(id);
+        return departmentRepository.findById(id);
     }
 
-    public Department save(Department department) {
-        return repository.save(department);
+    @Transactional
+    public Department save(Department department, Long userId) {
+        User user = userService.listById(userId)
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+
+        department.getUsers().add(user);
+        user.setDepartment(department);
+
+        userRepository.save(user);
+        return departmentRepository.save(department);
+    }
+
+    public Department saveWithNewUser(Department department, String username) {
+        User user = new User();
+
+        user.
+
+
+        department.getUsers().add(user);
+        user.setDepartment(department);
+
+        userRepository.save(user);
+        return departmentRepository.save(department);
     }
 
     public Department update(Department department, Long id) {
-        Department antigo = repository.findById(id).get();
+        Department antigo = departmentRepository.findById(id).get();
 
         antigo.setName(department.getName());
-        return repository.save(antigo);
+        return departmentRepository.save(antigo);
     }
 
     public void delete(Long id) {
-        repository.deleteById(id);
+        departmentRepository.deleteById(id);
     }
 }

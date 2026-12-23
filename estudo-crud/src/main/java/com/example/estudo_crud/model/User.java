@@ -25,7 +25,7 @@ public class User {
     private LocalDate birthDate;
     private UserRole role;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
 }

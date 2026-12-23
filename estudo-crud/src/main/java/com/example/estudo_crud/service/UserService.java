@@ -4,6 +4,7 @@ import com.example.estudo_crud.model.Department;
 import com.example.estudo_crud.model.User;
 import com.example.estudo_crud.repository.DepartmentRepository;
 import com.example.estudo_crud.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -29,12 +30,26 @@ public class UserService {
         return userRepository.findById(id);
     }
 
+    @Transactional
     public User save(User user, Long departmentId) {
         Department department = departmentService.listById(departmentId)
                 .orElseThrow(() -> new RuntimeException("Departamento não encontrado"));
 
         user.setDepartment(department);
+        department.getUsers().add(user);
 
+        return userRepository.save(user);
+    }
+
+    @Transactional
+    public User saveWithNewDept(User user, String departmentName) {
+        Department department = new Department();
+        department.setName(departmentName);
+
+        user.setDepartment(department);
+        department.getUsers().add(user);
+
+        departmentRepository.save(department);
         return userRepository.save(user);
     }
 
@@ -51,16 +66,5 @@ public class UserService {
 
     public void delete(Long id) {
         userRepository.deleteById(id);
-    }
-
-    public User saveWithNewDept(User user, String departmentName) {
-        Department department = new Department();
-        department.setName(departmentName);
-
-        departmentRepository.save(department);
-
-        user.setDepartment(department);
-
-        return userRepository.save(user);
     }
 }
