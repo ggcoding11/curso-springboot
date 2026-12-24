@@ -23,15 +23,12 @@ public class DepartmentController {
     }
 
     @PostMapping
-    public Department save(@RequestBody Department department, @RequestParam String username) {
+    public void save(@RequestBody Department department, @RequestParam String username) {
         User user = new User();
 
         user.setName(username);
-        user.setDepartment(department);
         department.getUsers().add(user);
 
-
-        userRepository.save(user);
-        return departmentRepository.save(department);
+        departmentRepository.save(department);
     }
 }

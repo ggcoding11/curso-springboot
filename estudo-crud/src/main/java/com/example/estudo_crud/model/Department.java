@@ -1,5 +1,6 @@
 package com.example.estudo_crud.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,6 +21,7 @@ public class Department {
 
     private String name;
 
+    @JsonBackReference
     @OneToMany(mappedBy = "department")
     private List<User> users = new ArrayList<User>();
 }
