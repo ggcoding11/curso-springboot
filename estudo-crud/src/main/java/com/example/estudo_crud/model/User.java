@@ -1,6 +1,5 @@
 package com.example.estudo_crud.model;
 
-import com.example.estudo_crud.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,11 +20,8 @@ public class User {
     private Long id;
 
     private String name;
-    private String email;
-    private LocalDate birthDate;
-    private UserRole role;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "department_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "department_id")
     private Department department;
 }
